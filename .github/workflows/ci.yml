@@ -61,10 +61,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Python ${{ env.PYTHON_VERSION }}
+      - name: Setup Python ${{ env.3.14 }}
         uses: actions/setup-python@v5
         with:
-          python-version: ${{ env.PYTHON_VERSION }}
+          python-version: ${{ env.3.14 }}
           cache: 'pip'
 
       - name: Install deps
@@ -74,8 +74,8 @@ jobs:
         run: pytest tests/ -v --tb=short
         env:
           ENVIRONMENT: test
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SUPABASE_URL: ${{ secrets.https://fmgaktskgeivxkctiywj.supabase.co }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZtZ2FrdHNrZ2VpdnhrY3RpeXdqIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3MzUwMTI0NSwiZXhwIjoyMDg5MDc3MjQ1fQ.XtL6N4vd6fNaX2QAgd0Hc-evxuRNJZG9eBQ8mjL4cwk }}
 
   # ── Deploy to Vercel ──────────────────────────────────────
   deploy-preview:
@@ -94,9 +94,9 @@ jobs:
       - name: Deploy to Vercel (Preview)
         uses: amondnet/vercel-action@v25
         with:
-          vercel-token: ${{ secrets.VERCEL_TOKEN }}
-          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
-          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-token: ${{ secrets.vcp_13Uaufmmaq3tffeTPGZW0xg5sxfaEbNYKit3O1rWS1ki0ECyu12YBrRF }}
+          vercel-org-id: ${{ secrets.team_5sOnDjI12rFLKT132Lpx6Z7K }}
+          vercel-project-id: ${{ secrets.prj_yrNMeUXLOCUBwteH26pAyluvfGM6 }}
           working-directory: ./
 
   deploy-production:
@@ -111,9 +111,9 @@ jobs:
       - name: Deploy to Vercel (Production)
         uses: amondnet/vercel-action@v25
         with:
-          vercel-token: ${{ secrets.VERCEL_TOKEN }}
-          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
-          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-token: ${{ secrets.vcp_13Uaufmmaq3tffeTPGZW0xg5sxfaEbNYKit3O1rWS1ki0ECyu12YBrRF }}
+          vercel-org-id: ${{ secrets.team_5sOnDjI12rFLKT132Lpx6Z7K }}
+          vercel-project-id: ${{ secrets.prj_yrNMeUXLOCUBwteH26pAyluvfGM6 }}
           vercel-args: '--prod'
           working-directory: ./
 
