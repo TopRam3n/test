@@ -8,6 +8,9 @@
     "build": "npm run build --workspace=frontend",
     "preview": "npm run preview --workspace=frontend",
     "backend": "cd backend && uvicorn app.main:app --reload --port 8000",
-    "dev:all": "concurrently \"npm run dev\" \"npm run backend\""
+    "dev:all": "concurrently \"npm run dev\" \"npm run backend\"",
+    "build:all": "npm run build --workspace=frontend && cd backend && pip install -r requirements.txt",
+    "start": "cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT",
+    "serve:localhost": "npm run build && npm run backend"
   }
 }

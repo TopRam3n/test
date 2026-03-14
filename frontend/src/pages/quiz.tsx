@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { JAMAICA_HISTORY } from "../data/question-1";
-import { Popover } from "@base-ui/react/popover";
+import * as Popover from "@radix-ui/react-popover";
 import NumberFlow from "@number-flow/react";
 
 type Question = {
@@ -280,8 +280,7 @@ const Quiz = () => {
               {questions.length}
             </Popover.Trigger>
             <Popover.Portal>
-              <Popover.Positioner side="top" sideOffset={14}>
-                <Popover.Popup className="bg-white rounded-lg shadow-lg border border-gray-200 px-3.5 py-2 origin-bottom transition-all duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] will-change-[transform,opacity,filter] data-starting-style:opacity-0 data-starting-style:scale-90 data-starting-style:blur-[1.5px] data-ending-style:opacity-0 data-ending-style:scale-85 data-ending-style:blur-[2px]">
+              <Popover.Content side="top" sideOffset={14} className="bg-white rounded-lg shadow-lg border border-gray-200 px-3.5 py-2 origin-bottom transition-all duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] will-change-[transform,opacity,filter]">
                   <Popover.Arrow className="data-[side=top]:bottom-[-10px] data-[side=bottom]:top-[-10px] data-[side=left]:right-[-10px] data-[side=right]:left-[-10px]">
                     <svg
                       width="20"
@@ -323,8 +322,7 @@ const Quiz = () => {
                       }}
                     />
                   </div>
-                </Popover.Popup>
-              </Popover.Positioner>
+              </Popover.Content>
             </Popover.Portal>
           </Popover.Root>
           <div
