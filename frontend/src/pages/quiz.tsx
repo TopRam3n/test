@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { JAMAICA_HISTORY } from "../data/question-1";
 import { Popover } from "@base-ui/react/popover";
 import NumberFlow from "@number-flow/react";
+import { useBrain } from "@hooks/useBrain";
 
 type Question = {
   question: string;
@@ -12,6 +13,7 @@ type Question = {
 
 const Quiz = () => {
   const questions: Question[] = JAMAICA_HISTORY.questions;
+  const brain = useBrain();
 
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
@@ -56,6 +58,16 @@ const Quiz = () => {
 
   const handleOptionClick = (index: number) => {
     if (selectedAnswer !== null) return;
+
+    const isCorrect = index === correctAnswerIndex;
+    
+    // Log answer to brain
+    brain.logAnswer({
+      questionRef: `question:${currentIndex}`,
+      conceptSlug: "jamaica-history", // Replace with actual concept from question metadata
+      isCorrect,
+      difficulty: 2, // Replace with actual difficulty
+    }).catch(console.warn);
 
     setSelectedAnswer(index);
     setPreviousAnswer(index);
