@@ -12,12 +12,13 @@
  *   - Course outline shortcut
  */
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import {
   Sparkles, ChevronDown, ChevronUp, ThumbsUp, ThumbsDown,
   BookOpen, Play, X, AlertTriangle
 } from "lucide-react"
 import type { Intervention, Video } from "@hooks/useBrain"
+import { useBrain } from "@hooks/useBrain"
 
 // ── Video card ────────────────────────────────────────────────
 
@@ -71,18 +72,31 @@ const BKTBar = ({ value, label }: { value: number; label: string }) => {
 
 // ── Practice question ─────────────────────────────────────────
 
-const PracticeQ = ({ q, label, color }: {
+const PracticeQ = ({ q, label, color, conceptSlug }: {
   q: { text: string; hint: string; answer: string }
   label: string
   color: string
+  conceptSlug?: string
 }) => {
+  const brain = useBrain()
   const [show, setShow] = useState(false)
+
+  const handleShowAnswer = () => {
+    const newShow = !show
+    setShow(newShow)
+    
+    // Log when answer is viewed
+    if (newShow && conceptSlug) {
+      brain.logView(`practice-q:${label.toLowerCase()}`, conceptSlug).catch(console.warn)
+    }
+  }
+
   return (
     <div style={{ background: "#0f0f0f", border: `1px solid ${color}33`, borderRadius: 10, padding: "10px 12px" }}>
       <p style={{ fontSize: 10, fontWeight: 700, color, margin: "0 0 5px", textTransform: "uppercase", letterSpacing: "0.07em" }}>{label}</p>
       <p style={{ fontSize: 13, color: "#ddd", margin: "0 0 5px", lineHeight: 1.55 }}>{q.text}</p>
       <p style={{ fontSize: 11, color: "#666", margin: "0 0 7px", fontStyle: "italic" }}>Hint: {q.hint}</p>
-      <button onClick={() => setShow(!show)} style={{ fontSize: 11, color, background: "none", border: `1px solid ${color}44`, borderRadius: 6, padding: "3px 10px", cursor: "pointer" }}>
+      <button onClick={handleShowAnswer} style={{ fontSize: 11, color, background: "none", border: `1px solid ${color}44`, borderRadius: 6, padding: "3px 10px", cursor: "pointer" }}>
         {show ? "Hide answer" : "Show answer"}
       </button>
       {show && <p style={{ fontSize: 12, color: "#aaa", margin: "8px 0 0", padding: "8px", background: "#161616", borderRadius: 6, lineHeight: 1.5 }}>{q.answer}</p>}
@@ -102,9 +116,17 @@ interface Props {
 }
 
 const InterventionCard = ({ intervention, bktScore, conceptName, onClose, onShowOutline, onRate }: Props) => {
+  const brain = useBrain()
   const [showQ,     setShowQ]     = useState(false)
   const [showELI5,  setShowELI5]  = useState(false)
   const [rated,     setRated]     = useState<boolean | null>(null)
+
+  // Log intervention view
+  useEffect(() => {
+    if (intervention.content_ref) {
+      brain.logView(intervention.content_ref, conceptName || "intervention").catch(console.warn)
+    }
+  }, [intervention.content_ref, conceptName, brain])
 
   return (
     <div style={{
@@ -173,8 +195,8 @@ const InterventionCard = ({ intervention, bktScore, conceptName, onClose, onShow
         </button>
         {showQ && (
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            <PracticeQ q={intervention.easy_question} label="Easy" color="#16a34a" />
-            <PracticeQ q={intervention.hard_question} label="Hard" color="#d97706" />
+            <PracticeQ q={intervention.easy_question} label="Easy" color="#16a34a" conceptSlug={conceptName} />
+            <PracticeQ q={intervention.hard_question} label="Hard" color="#d97706" conceptSlug={conceptName} />
           </div>
         )}
 
